@@ -14,7 +14,7 @@ UML (clases, actividades y máquina de estados) elaborados en **TikZ**.
 │   ├── class_diagram.tex        # Diagrama de clases UML (P1)
 │   ├── activity_diagram.tex     # Diagrama de actividades (P2)
 │   └── state_diagram.tex        # Máquina de estados (P3)
-├── main.pdf                     # PDF ya compilado
+├── ISR401_PruebaPractica_UnidadIV.pd                    # PDF ya compilado
 └── README.md
 ```
 
