@@ -1,0 +1,37 @@
+% Máquina de estados - Pedido
+\begin{tikzpicture}[
+    node distance=2.6cm,
+    initial/.style={circle, draw=black, fill=black, minimum size=0.3cm},
+    state/.style={rectangle, rounded corners=8pt, draw=black, fill=white, text=black,
+        minimum width=2.6cm, minimum height=1cm, align=center, font=\small},
+    final/.style={circle, draw=black, fill=white, minimum size=0.4cm, double, double distance=1.2pt},
+    every path/.style={draw=black, thick, -{Latex[length=2.5mm]}},
+    lbl/.style={font=\scriptsize, text=black, align=center}
+]
+
+\node[initial] (start) {};
+\node[state, right=1.3cm of start] (registrado) {Registrado};
+\node[state, right=of registrado] (confirmado) {Confirmado};
+\node[state, right=of confirmado] (enviado) {Enviado};
+\node[state, right=of enviado] (entregado) {Entregado};
+\node[final, right=1cm of entregado] (endf) {};
+
+\node[state, below=2.2cm of enviado] (cancelado) {Cancelado};
+\node[final, below=1cm of cancelado] (endc) {};
+
+\draw (start) -- (registrado);
+\draw (registrado) -- (confirmado) node[lbl, midway, above, text width=2.6cm] {confirmar /\\stock disponible};
+\draw (confirmado) -- (enviado) node[lbl, midway, above] {despachar};
+\draw (enviado) -- (entregado) node[lbl, midway, above] {entregar};
+\draw (entregado) -- (endf);
+
+% Superestado "Activo" agrupando Confirmado y Enviado
+\begin{scope}[on background layer]
+\node[draw=black, dashed, rounded corners=10pt, fit=(confirmado)(enviado),
+      inner sep=0.45cm, label={[font=\scriptsize\bfseries, text=black]above:Activo}] (superestado) {};
+\end{scope}
+
+\draw (superestado.south) -- (cancelado) node[lbl, midway, right] {anular /\\no entregado};
+\draw (cancelado) -- (endc);
+
+\end{tikzpicture}
