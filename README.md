@@ -54,4 +54,4 @@ Esto genera `main.pdf` con:
 
 ## 👤 Autor
 
-Arty — Ingeniería en Software, UTEQ — Cuarto Semestre
+Macias Herrera Josthyn Esteban — Ingeniería en Software, UTEQ — Cuarto Semestre
